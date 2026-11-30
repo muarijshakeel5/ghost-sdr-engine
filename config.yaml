@@ -1,0 +1,85 @@
+# ============================================================
+# Ghost SDR Engine — Default Configuration
+# Values here are overridden by environment variables (.env)
+# and by runtime CLI flags.
+# ============================================================
+
+engine:
+  name: "Ghost SDR Engine"
+  version: "1.0.0"
+
+# ── Scraping Targets ─────────────────────────────────────────
+targets:
+  # Seed URLs the pipeline will start crawling from.
+  # These can be local directory pages, Google Maps pages,
+  # LinkedIn search result pages, Yellow-Pages, etc.
+  seed_urls:
+    - "https://www.yellowpages.com/search?search_terms=software+agency&geo_location_terms=New+York%2C+NY"
+
+  # CSS / XPath selectors for business listing cards.
+  # Adjust per target site.
+  selectors:
+    listing_card: "div.result"
+    company_name: "a.business-name"
+    phone: "div.phones"
+    address: "div.street-address"
+    website: "a.track-visit-website"
+    email: ""          # Some sites expose email; leave blank if not.
+
+  # How many pages / scroll iterations to process per seed URL.
+  max_pages: 10
+  infinite_scroll: false         # Set true for infinite-scroll SPAs.
+  scroll_pause_seconds: 1.5      # Pause between each scroll step.
+
+# ── Concurrency ──────────────────────────────────────────────
+concurrency:
+  max_concurrent_pages: 3        # Playwright pages open simultaneously.
+  semaphore_timeout: 30          # Seconds to wait for semaphore slot.
+
+# ── Rate Limiting ─────────────────────────────────────────────
+rate_limit:
+  min_seconds: 2.0               # Minimum sleep between requests.
+  max_seconds: 5.0               # Maximum sleep between requests.
+
+# ── Retry / Backoff ──────────────────────────────────────────
+retry:
+  max_attempts: 5
+  base_delay: 1.5                # Initial backoff delay (seconds).
+  max_delay: 60.0                # Cap on backoff growth.
+  jitter: true                   # Add random jitter to each backoff.
+
+# ── Browser / Stealth ─────────────────────────────────────────
+browser:
+  headless: true
+  slow_mo: 0                     # ms between Playwright actions (debug).
+  timeout_ms: 30000              # Navigation / element timeout.
+  viewport_randomization: true   # Randomise viewport on each launch.
+  viewports:
+    - { width: 1366, height: 768  }
+    - { width: 1440, height: 900  }
+    - { width: 1920, height: 1080 }
+    - { width: 1280, height: 800  }
+    - { width: 1600, height: 900  }
+
+# ── Proxy ─────────────────────────────────────────────────────
+proxy:
+  enabled: false
+  rotation_strategy: "round_robin"   # round_robin | random
+  proxies: []
+  # Example:
+  # proxies:
+  #   - "http://user:pass@proxy1.example.com:8080"
+  #   - "socks5://proxy2.example.com:1080"
+
+# ── Output ────────────────────────────────────────────────────
+output:
+  dir: "./output"
+  filename_prefix: "leads"       # Timestamped suffix added automatically.
+  csv_delimiter: ","
+  encoding: "utf-8"
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  level: "INFO"                  # DEBUG | INFO | WARNING | ERROR
+  dir: "./logs"
+  format: "%(asctime)s [%(levelname)s] %(name)s — %(message)s"

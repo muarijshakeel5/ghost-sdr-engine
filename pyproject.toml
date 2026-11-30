@@ -1,0 +1,59 @@
+[build-system]
+requires      = ["setuptools>=72", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "ghost-sdr-engine"
+version         = "1.0.0"
+description     = "Automated B2B Lead Generation & Enrichment Pipeline"
+requires-python = ">=3.10"
+readme          = "README.md"
+license         = { text = "MIT" }
+keywords        = ["scraping", "lead-generation", "playwright", "b2b", "automation"]
+
+dependencies = [
+    # aiohttp 3.10+ ships CP314/arm64 wheels; no greenlet C-API conflict
+    "aiohttp>=3.10.0",
+    "aiofiles>=24.1.0",
+    # Playwright 1.45+ has greenlet-free async; own bundled Chromium binary
+    "playwright>=1.45.0",
+    "beautifulsoup4>=4.12.3",
+    # lxml 5.3+ provides macOS arm64 + CP314 manylinux wheels
+    "lxml>=5.3.0",
+    # pandas 2.3+ is the first release with official CP314 wheel targets
+    "pandas>=2.3.0",
+    "email-validator>=2.2.0",
+    "phonenumbers>=8.13.50",
+    "validators>=0.34.0",
+    "PyYAML>=6.0.2",
+    "colorlog>=6.9.0",
+    "rich>=13.9.0",
+    "python-dotenv>=1.0.1",
+    "tenacity>=9.0.0",
+]
+
+[project.scripts]
+ghost-sdr = "src.cli:main"
+
+[tool.setuptools.packages.find]
+where   = ["."]
+include = ["src", "src.*"]
+
+# ── pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths    = ["tests"]
+asyncio_mode = "auto"
+addopts      = "-v --tb=short"
+
+# ── mypy ──────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.14"
+strict         = false
+ignore_missing_imports = true
+
+# ── ruff (linter) ─────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]

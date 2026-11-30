@@ -1,0 +1,58 @@
+# ============================================================
+# Ghost SDR Engine — Python Dependencies
+# Minimum Python version: 3.10+ (tested on 3.14 / M1 Pro)
+#
+# Install via:
+#   pip install -U pip wheel setuptools
+#   pip install -r requirements.txt
+#   playwright install chromium
+#
+# Version policy:
+#   - No hard == pins on packages with C extensions.
+#   - Minimum bounds are set so pip resolves the newest compatible
+#     wheel for the running interpreter (including 3.14 wheels).
+#   - Pure-Python packages are given loose lower bounds only.
+# ============================================================
+
+# ── Async I/O ────────────────────────────────────────────────
+# aiohttp 3.10+ ships pre-built wheels for CP314 / arm64 (Apple Silicon).
+# Dropping the greenlet hard-pin avoids the C-API frame-object conflict.
+aiohttp>=3.10.0
+aiofiles>=24.1.0
+
+# ── Stealth browser automation ───────────────────────────────
+# Playwright 1.45+ bundles its own bundled greenlet-free async transport.
+# Always pull the latest stable to get the newest CP314 binary.
+playwright>=1.45.0
+
+# ── HTML DOM parsing ─────────────────────────────────────────
+# lxml 5.3+ provides manylinux2014 + macOS arm64 wheels compiled against
+# the stable Py 3.14 C-API (PEP 703 / immortal objects compatible).
+beautifulsoup4>=4.12.3
+lxml>=5.3.0
+
+# ── Data wrangling & CSV pipeline ────────────────────────────
+# pandas 2.3+ is the first release with official CP314 wheel targets.
+pandas>=2.3.0
+
+# ── Validation utilities ─────────────────────────────────────
+# Pure-Python — no C-extension risk; loose pins are fine.
+email-validator>=2.2.0
+phonenumbers>=8.13.50
+validators>=0.34.0
+
+# ── YAML configuration support ───────────────────────────────
+PyYAML>=6.0.2
+
+# ── Logging enhancements ─────────────────────────────────────
+colorlog>=6.9.0
+rich>=13.9.0
+
+# ── Environment variable management ─────────────────────────
+python-dotenv>=1.0.1
+
+# ── Rate-limit / backoff helpers ─────────────────────────────
+tenacity>=9.0.0
+
+# ── Type stubs (developer tooling, optional) ─────────────────
+types-beautifulsoup4>=4.12.0
